@@ -1,275 +1,155 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CYBERNYA 5.0 - 2026 | Srijan Tech Club, L.N.D. College Motihari</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #030712;
-            color: #f8fafc;
-            background-image: 
-                radial-gradient(circle at 15% 15%, rgba(6, 182, 212, 0.14) 0%, transparent 40%),
-                radial-gradient(circle at 85% 80%, rgba(59, 130, 246, 0.14) 0%, transparent 45%),
-                linear-gradient(rgba(6, 182, 212, 0.04) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(6, 182, 212, 0.04) 1px, transparent 1px);
-            background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
-        }
-        .font-cyber { font-family: 'Orbitron', sans-serif; }
-        .glass-panel {
-            background: rgba(15, 23, 42, 0.84);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(34, 211, 238, 0.28);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-        }
-        .neon-glow {
-            text-shadow: 0 0 16px rgba(34, 211, 238, 0.65);
-        }
-        .btn-selected {
-            background: linear-gradient(135deg, #06b6d4, #2563eb) !important;
-            color: #020617 !important;
-            border-color: #67e8f9 !important;
-            font-weight: 800 !important;
-            box-shadow: 0 0 16px rgba(6, 182, 212, 0.45);
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cyberanya 5.0 | Smart Zone</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-cyan-400 selection:text-slate-950">
+<body>
 
-    <!-- Status Notification Toast -->
-    <div id="toast-banner" class="fixed top-4 right-4 z-50 hidden max-w-sm bg-slate-900 border border-cyan-400 text-cyan-100 px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3">
-        <i id="toast-icon" class="fa-solid fa-circle-check text-cyan-400 text-lg"></i>
-        <span id="toast-text" class="text-xs sm:text-sm font-medium"></span>
-    </div>
+  <header class="navbar">
+    <a href="#home" class="brand">CYBER<span>ANYA</span></a>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#events">Events</a>
+      <a href="#selfie">Selfie Booth</a>
+      <a href="#badge">My Badge</a>
+    </nav>
+  </header>
 
-    <!-- Top Navigation Bar -->
-    <header class="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-md border-b border-cyan-500/30 px-4 py-3">
-        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center text-slate-950 font-cyber font-black text-base shadow-lg">
-                    CA
-                </div>
-                <div>
-                    <p class="text-[10px] sm:text-xs font-cyber uppercase tracking-widest text-cyan-400 font-bold">
-                        L.N.D. College, Motihari • BCA Department
-                    </p>
-                    <h1 class="font-cyber text-sm sm:text-base font-extrabold text-white tracking-wide">
-                        SRIJAN TECH CLUB <span class="text-cyan-400">| CYBERNYA 5.0</span>
-                    </h1>
-                </div>
-            </div>
-
-            <nav class="flex flex-wrap items-center gap-2">
-                <a href="#selfie-booth" class="px-3.5 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-cyber font-bold text-xs transition">
-                    <i class="fa-solid fa-camera mr-1"></i> Selfie Booth
-                </a>
-                <a href="#events-tracks" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-cyan-500/30 text-cyan-200 font-semibold text-xs transition">
-                    Events & Tracks
-                </a>
-                <a href="#registration" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-cyan-500/30 text-cyan-200 font-semibold text-xs transition">
-                    QR Pass
-                </a>
-                <a href="#ai-helper" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-cyan-500/30 text-cyan-200 font-semibold text-xs transition">
-                    AI Assistant
-                </a>
-            </nav>
-        </div>
-    </header>
-
-    <!-- Hero Banner -->
-    <section class="max-w-7xl mx-auto w-full px-4 pt-8 pb-4 text-center">
-        <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/40 text-cyan-300 text-xs font-cyber uppercase tracking-wider mb-3">
-            <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span> Annual Technical Festival • 2026 Edition
-        </span>
-        <h2 class="font-cyber text-3xl sm:text-5xl lg:text-6xl font-black text-white neon-glow tracking-tight">
-            CYBERNYA <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">5.0 - 2026</span>
-        </h2>
-        <p class="text-slate-300 text-xs sm:text-sm max-w-2xl mx-auto mt-2">
-            "Innovate, Code, and Elevate" — Snap your AR-framed souvenir at our AI Selfie Booth, explore coding &amp; gaming arenas, and generate your instant QR Entry Pass.
+  <main>
+    <!-- HOME -->
+    <section id="home" class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">SRIJAN TECH CLUB PRESENTS</p>
+        <h1>CYBERANYA <span>5.0</span></h1>
+        <h2>Where Innovation Meets Technology</h2>
+        <p>
+          Welcome to the annual technical festival
+          of the BCA Department.
         </p>
+        <a href="#selfie" class="btn">Capture Your Moment</a>
+      </div>
+      <div class="hero-icon">🤖</div>
     </section>
 
-    <!-- Main Interactive Workspace -->
-    <main class="max-w-7xl mx-auto w-full px-4 py-6 space-y-12 flex-grow">
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <p class="eyebrow">KNOW OUR FEST</p>
+      <h2>About Cyberanya</h2>
+      <p class="description">
+        Cyberanya 5.0 is an annual technical festival
+        organized by Srijan Tech Club, BCA Department,
+        L.N.D. College, Motihari.
+        It brings together creativity, technology,
+        innovation and programming.
+      </p>
+      <div class="info-grid">
+        <div class="info-card">
+          <span>💻</span>
+          <h3>Innovation</h3>
+          <p>Explore new ideas and technologies.</p>
+        </div>
+        <div class="info-card">
+          <span>🚀</span>
+          <h3>Creativity</h3>
+          <p>Showcase your technical creativity.</p>
+        </div>
+        <div class="info-card">
+          <span>🏆</span>
+          <h3>Competition</h3>
+          <p>Participate and celebrate your skills.</p>
+        </div>
+      </div>
+    </section>
 
-        <!-- ========================================================= -->
-        <!-- 1. INTERACTIVE AI SELFIE BOOTH                            -->
-        <!-- ========================================================= -->
-        <section id="selfie-booth" class="glass-panel rounded-3xl p-5 sm:p-8 scroll-mt-20">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-cyan-500/20 pb-4 mb-6">
-                <div>
-                    <span class="text-xs font-cyber text-cyan-400 uppercase tracking-widest">Interactive Vision Studio</span>
-                    <h3 class="font-cyber text-xl sm:text-2xl font-bold text-white">AI Selfie Booth &amp; AR Frame Studio</h3>
-                </div>
-                <span class="text-xs text-slate-400">Works with Live Webcam or Gallery Photo</span>
-            </div>
+    <!-- EVENTS -->
+    <section id="events" class="section">
+      <p class="eyebrow">EXPLORE & PARTICIPATE</p>
+      <h2>Our Competitions</h2>
+      <div class="event-grid">
+        <div class="event-card"><span>💻</span><h3>Projects</h3></div>
+        <div class="event-card"><span>🧠</span><h3>Quiz</h3></div>
+        <div class="event-card"><span>🎨</span><h3>Poster Presentation</h3></div>
+        <div class="event-card"><span>📊</span><h3>PPT Presentation</h3></div>
+        <div class="event-card"><span>🎮</span><h3>BGMI Tournament</h3></div>
+        <div class="event-card"><span>🔥</span><h3>Free Fire Tournament</h3></div>
+      </div>
+    </section>
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                <!-- Left Camera Stage (7 Cols) -->
-                <div class="lg:col-span-7 space-y-4">
-                    <div class="relative rounded-2xl overflow-hidden bg-slate-950 border-2 border-cyan-500/50 aspect-video flex items-center justify-center shadow-inner">
-                        <!-- Live Video Stream -->
-                        <video id="webcam-video" autoplay playsinline muted class="hidden w-full h-full object-cover transform -scale-x-100"></video>
-                        
-                        <!-- Uploaded Photo Preview -->
-                        <img id="uploaded-photo" class="hidden w-full h-full object-cover" alt="Uploaded Photo Preview">
+    <!-- SELFIE BOOTH -->
+    <section id="selfie" class="section">
+      <p class="eyebrow">YOUR DIGITAL MEMORY</p>
+      <h2>Cyberanya Selfie Booth</h2>
+      <p class="description">
+        Capture your Cyberanya moment and download
+        your special festival photo.
+      </p>
 
-                        <!-- Live AR Overlay Preview (Updates Instantly) -->
-                        <div id="ar-live-overlay" class="hidden absolute inset-0 pointer-events-none border-[6px] border-cyan-400 flex flex-col justify-between p-3 sm:p-4">
-                            <!-- Top Club Header -->
-                            <div class="flex items-center justify-between gap-2">
-                                <div class="bg-slate-950/85 border border-cyan-400 px-3 py-1.5 rounded-xl backdrop-blur-sm">
-                                    <p class="font-cyber font-black text-cyan-400 text-xs sm:text-sm tracking-wider">CYBERNYA 5.0 - 2026</p>
-                                    <p class="text-[10px] text-slate-200 font-medium">Srijan Tech Club • BCA Dept, L.N.D. College</p>
-                                </div>
-                                <span class="hidden sm:inline-block px-2.5 py-1 rounded-lg bg-cyan-500/20 border border-cyan-400 text-[10px] font-cyber text-cyan-300 font-bold">
-                                    LIVE AR
-                                </span>
-                            </div>
+      <div class="booth">
+        <label for="studentName">Enter your name</label>
+        <input id="studentName" type="text"
+          placeholder="Your name" maxlength="35">
 
-                            <!-- Bottom Badge & Name Tag -->
-                            <div class="flex flex-wrap items-end justify-between gap-2">
-                                <div class="bg-slate-950/85 border border-purple-400 px-3.5 py-2 rounded-xl backdrop-blur-sm">
-                                    <p id="live-badge-label" class="font-cyber font-bold text-purple-300 text-xs sm:text-sm">★ Future AI Architect</p>
-                                    <p id="live-name-label" class="text-white text-xs font-medium mt-0.5">Official Fest Visitor</p>
-                                </div>
-                                <div class="bg-blue-600/90 border border-cyan-300 px-3 py-1 rounded-lg text-[10px] font-bold text-white">
-                                    Innovate, Code, and Elevate
-                                </div>
-                            </div>
-                        </div>
+        <div class="camera-box">
+          <video id="camera" autoplay playsinline muted></video>
+          <canvas id="photoCanvas"></canvas>
+          <div id="cameraMessage">Camera preview will appear here</div>
+        </div>
 
-                        <!-- 3-Second Countdown Overlay -->
-                        <div id="countdown-layer" class="hidden absolute inset-0 bg-slate-950/65 backdrop-blur-xs flex flex-col items-center justify-center z-20">
-                            <span id="countdown-digit" class="font-cyber text-7xl sm:text-8xl font-black text-cyan-400 neon-glow">3</span>
-                            <span class="font-cyber text-xs text-white tracking-widest uppercase mt-2">Strike a Pose!</span>
-                        </div>
+        <div class="controls">
+          <button id="startCamera" class="btn">Open Camera</button>
+          <button id="capturePhoto" class="btn" disabled>Capture Photo</button>
+          <button id="retakePhoto" class="btn secondary" disabled>Retake</button>
+        </div>
 
-                        <!-- Initial Ready State -->
-                        <div id="booth-placeholder" class="text-center p-6 max-w-md">
-                            <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-cyan-500/15 border border-cyan-400/40 flex items-center justify-center text-cyan-400 text-3xl">
-                                <i class="fa-solid fa-camera-retro"></i>
-                            </div>
-                            <h4 class="font-cyber text-base sm:text-lg font-bold text-white">Booth Lens Ready</h4>
-                            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
-                                Click <strong>"Start Camera"</strong> to launch your live webcam with the CYBERNYA 5.0 frame, or click <strong>"Upload Photo"</strong> to test with any image instantly.
-                            </p>
-                        </div>
-                    </div>
+        <div class="controls">
+          <button id="downloadPhoto" class="btn" disabled>
+            Download Photo
+          </button>
+          <button id="sharePhoto" class="btn secondary" disabled>
+            Share Photo
+          </button>
+        </div>
+        <p id="cameraStatus" class="status" aria-live="polite"></p>
+      </div>
+    </section>
 
-                    <!-- Primary Booth Action Buttons -->
-                    <div class="flex flex-wrap items-center justify-center gap-3">
-                        <button type="button" id="start-camera-btn" class="px-5 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-cyber font-bold text-xs shadow-lg shadow-cyan-500/20 transition cursor-pointer flex items-center gap-2">
-                            <i class="fa-solid fa-video"></i> Start Camera
-                        </button>
+    <!-- DIGITAL BADGE -->
+    <section id="badge" class="section">
+      <p class="eyebrow">YOUR ACHIEVEMENT</p>
+      <h2>Digital Participation Badge</h2>
+      <p class="description">
+        Create your personalized Cyberanya participant badge.
+      </p>
 
-                        <label class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-cyber font-bold text-xs transition cursor-pointer flex items-center gap-2">
-                            <i class="fa-solid fa-upload"></i> Upload Photo
-                            <input type="file" id="photo-upload-input" accept="image/*" class="hidden">
-                        </label>
+      <div class="booth">
+        <label for="badgeName">Participant name</label>
+        <input id="badgeName" type="text"
+          placeholder="Enter your name" maxlength="35">
+        <button id="createBadge" class="btn">
+          Generate My Badge
+        </button>
+        <canvas id="badgeCanvas"></canvas>
+        <button id="downloadBadge" class="btn" disabled>
+          Download Badge
+        </button>
+        <p id="badgeStatus" class="status" aria-live="polite"></p>
+      </div>
+    </section>
 
-                        <button type="button" id="capture-timer-btn" class="px-5 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 hover:opacity-95 text-white font-cyber font-bold text-xs shadow-lg shadow-purple-500/25 transition cursor-pointer flex items-center gap-2">
-                            <i class="fa-solid fa-stopwatch"></i> Capture (3s Timer)
-                        </button>
-                    </div>
-                </div>
+  </main>
 
-                <!-- Right Customization Controls (5 Cols) -->
-                <div class="lg:col-span-5 bg-slate-950/85 border border-slate-800 rounded-2xl p-5 space-y-5">
-                    <!-- 1. AI Visual Filters -->
-                    <div>
-                        <label class="block font-cyber text-xs font-bold text-cyan-400 uppercase tracking-wider mb-2.5">
-                            1. Select AI Visual Filter
-                        </label>
-                        <div class="grid grid-cols-2 gap-2.5">
-                            <button type="button" data-filter="normal" class="filter-option btn-selected p-3 rounded-xl border border-slate-700 bg-slate-900 text-xs font-semibold transition cursor-pointer text-left">
-                                <i class="fa-solid fa-sun mr-1.5"></i> Normal Clean
-                            </button>
-                            <button type="button" data-filter="neon" class="filter-option p-3 rounded-xl border border-slate-700 bg-slate-900 text-slate-300 hover:border-cyan-500/50 text-xs font-semibold transition cursor-pointer text-left">
-                                <i class="fa-solid fa-bolt text-cyan-400 mr-1.5"></i> Cyber Neon
-                            </button>
-                            <button type="button" data-filter="matrix" class="filter-option p-3 rounded-xl border border-slate-700 bg-slate-900 text-slate-300 hover:border-cyan-500/50 text-xs font-semibold transition cursor-pointer text-left">
-                                <i class="fa-solid fa-code text-emerald-400 mr-1.5"></i> Matrix Green
-                            </button>
-                            <button type="button" data-filter="hologram" class="filter-option p-3 rounded-xl border border-slate-700 bg-slate-900 text-slate-300 hover:border-cyan-500/50 text-xs font-semibold transition cursor-pointer text-left">
-                                <i class="fa-solid fa-cube text-blue-400 mr-1.5"></i> Hologram Blue
-                            </button>
-                        </div>
-                    </div>
+  <footer>
+    <h2>CYBERANYA 5.0</h2>
+    <p>Srijan Tech Club | BCA Department</p>
+    <p>L.N.D. College, Motihari</p>
+    <p>Innovate. Code. Elevate.</p>
+    <p class="copyright">©️ 2026 Cyberanya Smart Zone</p>
+  </footer>
 
-                    <!-- 2. Tech Title Badges -->
-                    <div>
-                        <label class="block font-cyber text-xs font-bold text-cyan-400 uppercase tracking-wider mb-2.5">
-                            2. Choose Tech Title Badge
-                        </label>
-                        <div class="grid grid-cols-2 gap-2.5">
-                            <button type="button" data-badge="Future AI Architect" class="badge-option btn-selected p-3 rounded-xl border border-slate-700 bg-slate-900 text-xs font-semibold transition cursor-pointer text-left">
-                                🤖 Future AI Architect
-                            </button>
-                            <button type="button" data-badge="Code Ninja 5.0" class="badge-option p-3 rounded-xl border border-slate-700 bg-slate-900 text-slate-300 hover:border-cyan-500/50 text-xs font-semibold transition cursor-pointer text-left">
-                                💻 Code Ninja 5.0
-                            </button>
-                            <button type="button" data-badge="Cybernya Innovator" class="badge-option p-3 rounded-xl border border-slate-700 bg-slate-900 text-slate-300 hover:border-cyan-500/50 text-xs font-semibold transition cursor-pointer text-left">
-                                🚀 Cybernya Innovator
-                            </button>
-                            <button type="button" data-badge="Esports Champion" class="badge-option p-3 rounded-xl border border-slate-700 bg-slate-900 text-slate-300 hover:border-cyan-500/50 text-xs font-semibold transition cursor-pointer text-left">
-                                🎮 Esports Champion
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- 3. Custom Name Tag -->
-                    <div>
-                        <label for="visitor-name-input" class="block font-cyber text-xs font-bold text-cyan-400 uppercase tracking-wider mb-2">
-                            3. Custom Name &amp; Dept Tag
-                        </label>
-                        <input type="text" id="visitor-name-input" maxlength="28" placeholder="e.g., Ananya • BCA 3rd Sem" class="w-full bg-slate-900 border border-slate-700 focus:border-cyan-400 rounded-xl px-4 py-3 text-xs sm:text-sm text-white outline-none transition">
-                    </div>
-                </div>
-            </div>
-
-            <!-- Captured Souvenir Result Card -->
-            <div id="souvenir-result-panel" class="hidden mt-8 pt-6 border-t border-cyan-500/30 text-center space-y-4">
-                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/50 text-emerald-300 text-xs font-cyber font-bold">
-                    <i class="fa-solid fa-sparkles"></i> High-Res Souvenir Generated!
-                </div>
-                <div class="max-w-2xl mx-auto rounded-2xl overflow-hidden border-2 border-cyan-400 shadow-2xl bg-slate-950">
-                    <img id="souvenir-preview-img" class="w-full h-auto block" alt="Captured CYBERNYA 5.0 Souvenir">
-                </div>
-                <div class="flex flex-wrap justify-center gap-3">
-                    <button type="button" id="download-souvenir-btn" class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-500 hover:from-emerald-300 hover:to-cyan-400 text-slate-950 font-cyber font-black text-xs sm:text-sm shadow-lg transition cursor-pointer flex items-center gap-2">
-                        <i class="fa-solid fa-download"></i> Download Souvenir PNG
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <!-- ========================================================= -->
-        <!-- 2. COMPETITIONS & PROJECT TRACKS                          -->
-        <!-- ========================================================= -->
-        <section id="events-tracks" class="grid grid-cols-1 lg:grid-cols-2 gap-6 scroll-mt-20">
-            <!-- Left Wing: Competitions -->
-            <div class="glass-panel rounded-3xl p-6 space-y-4">
-                <div class="flex items-center justify-between border-b border-cyan-500/20 pb-3">
-                    <h3 class="font-cyber text-lg font-bold text-white flex items-center gap-2">
-                        <i class="fa-solid fa-trophy text-amber-400"></i> Fest Competitions
-                    </h3>
-                    <span class="text-[11px] text-cyan-400 font-semibold">6 Arenas</span>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
-                    <div class="p-3.5 rounded-xl bg-slate-950/90 border border-slate-800 hover:border-cyan-400/60 transition flex items-center gap-3">
-                        <span class="w-9 h-9 rounded-lg bg-cyan-500/15 text-cyan-400 flex items-center justify-center font-cyber font-bold">&lt;/&gt;</span>
-                        <span class="font-semibold text-white">Projects Showcase</span>
-                    </div>
-                    <div class="p-3.5 rounded-xl bg-slate-950/90 border border-slate-800 hover:border-cyan-400/60 transition flex items-center gap-3">
-                        <span class="w-9 h-9 rounded-lg bg-cyan-500/15 text-cyan-400 flex items-center justify-center font-cyber font-bold">?</span>
-                        <span class="font-semibold text-white">Tech Quiz</span>
-                    </div>
-                    <div class="p-3.5 rounded-xl bg-slate-950/90 border border-slate-800 hover:border-cyan-400/60 transition flex items-center gap-3">
-                        <span class="w-9 h-9 rounded-lg bg-cyan-500/15 text-cyan-400 flex items-center justify-center"><i class="fa-solid fa-chalkboard-user"></i></span>
-                        <span class="font-semibold text-white">Poster Presentation</span>
+  <script src="script.js"></script>
+</body>
+</html>
